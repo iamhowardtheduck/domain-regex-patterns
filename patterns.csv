@@ -1,33 +1,33 @@
-pattern,category,description
-evil.com,phishing,Credential harvesting kit reported 2026-11
-^(.*\.)?bad-cdn\.net$,malware,Payload hosting
-[a-z0-9]{16}\.xyz,dga,Suspected DGA domains
-"[a-z]{3,8}\.(top|zip)",suspicious_tld,Short random names on abused TLDs
-^login-[a-z0-9-]+\.secure-verify\.example$,phishing,Login lure subdomains on a shared phishing host
-^(.*\.)?account-update-[0-9]{4}\.example$,phishing,Numbered account update lure campaign
-(paypa1|micros0ft|g00gle|amaz0n)[a-z0-9-]*\.,typosquat,Digit-for-letter brand lookalikes
-^xn--[a-z0-9-]+\.(com|net|org)$,homoglyph,Punycode labels on common TLDs that may hide lookalike characters
-"^(secure|verify|update|signin)[.-][a-z0-9-]{4,}\.(info|click|link)$",phishing,Action keyword prefix on low cost TLDs
-^(.*\.)?dropzone-files\.example$,malware,Second stage payload hosting
-"^cdn[0-9]{1,3}\.static-assets-delivery\.example$",malware,Numbered fake CDN nodes serving loaders
-^(.*\.)?update-flashplayer\.example$,malware,Fake software update landing pages
-"^[a-z]{12,20}\.(ru|cn|su)$",dga,Long alphabetic labels typical of a dictionary free DGA
-"^[bcdfghjklmnpqrstvwxz]{7,}\.(com|net|biz)$",dga,Consonant only labels with no vowels
-"^[a-f0-9]{32}\.(com|net|org)$",dga,MD5 shaped hex labels
-"^[a-z0-9]{8}-[a-z0-9]{4}\.(pw|cc|ws)$",dga,Fixed length hyphenated seed pattern
-^(.*\.)?c2-relay\.example$,c2,Command and control relay infrastructure
-"^[a-z0-9]{6,10}\.ddns\.example$",c2,Random hosts on a dynamic DNS provider
-"^([a-z0-9]{30,63}\.){2,}[a-z0-9-]+\.[a-z]{2,}$",dns_tunneling,Multiple very long labels suggesting data exfiltration over DNS
-"^[a-z2-7]{40,}\.t\.[a-z0-9-]+\.example$",dns_tunneling,Base32 encoded payload under a tunnel subdomain
-"[a-z0-9-]+\.(tk|ml|ga|cf|gq)$",suspicious_tld,Formerly free TLDs with heavy abuse history
-"^[0-9]{5,}\.(icu|cyou|rest|sbs)$",suspicious_tld,Numeric only names on cheap TLDs
-^(.*\.)?(pool|stratum)\.[a-z0-9-]*miner[a-z0-9-]*\.example$,cryptomining,Mining pool endpoints
-^(.*\.)?coin-hive-proxy\.example$,cryptomining,Browser miner script proxy
-"^(track|pixel|beacon)[0-9]{0,3}\.[a-z0-9-]+\.example$",tracking,Tracking pixel and beacon hosts
-^(.*\.)?free-gift-card-[a-z0-9]+\.example$,scam,Gift card giveaway scam pages
-^(.*\.)?(support|helpdesk)-[a-z]+-refund\.example$,scam,Tech support refund scam
-"^(.*\.)?(wallet|airdrop|claim)-[a-z0-9]{3,12}\.(app|finance|example)$",crypto_scam,Wallet drainer and fake airdrop sites
-"^(.*\.)?[a-z0-9-]*(invoice|payment|remittance)[a-z0-9-]*\.(top|click|cam)$",bec,Invoice themed lures used in business email compromise
-"^(\d{1,3}-){3}\d{1,3}\.[a-z0-9-]+\.example$",suspicious_infra,IP address encoded in hostname on bulletproof hosting
-^(.*\.)?onion-gateway\.example$,tor_proxy,Tor to web gateway
-"^[a-z0-9]{16,56}\.onion\.(ws|pet|ly)$",tor_proxy,Onion addresses reached through clearnet proxy TLDs
+pattern,category,description,severity,enabled,expires
+evil.com,phishing,Credential harvesting kit reported 2026-11,high,true,2027-05-31
+^(.*\.)?bad-cdn\.net$,malware,Payload hosting,high,true,
+[a-z0-9]{16}\.xyz,dga,Suspected DGA domains,medium,true,
+"[a-z]{3,8}\.(top|zip)",suspicious_tld,Short random names on abused TLDs,low,true,
+^login-[a-z0-9-]+\.secure-verify\.example$,phishing,Login lure subdomains on a shared phishing host,high,true,
+^(.*\.)?account-update-[0-9]{4}\.example$,phishing,Numbered account update lure campaign,high,true,2027-03-31
+(paypa1|micros0ft|g00gle|amaz0n)[a-z0-9-]*\.,typosquat,Digit-for-letter brand lookalikes,medium,true,
+^xn--[a-z0-9-]+\.(com|net|org)$,homoglyph,Punycode labels on common TLDs that may hide lookalike characters,medium,false,
+"^(secure|verify|update|signin)[.-][a-z0-9-]{4,}\.(info|click|link)$",phishing,Action keyword prefix on low cost TLDs,high,true,
+^(.*\.)?dropzone-files\.example$,malware,Second stage payload hosting,high,true,2027-06-30
+"^cdn[0-9]{1,3}\.static-assets-delivery\.example$",malware,Numbered fake CDN nodes serving loaders,high,true,
+^(.*\.)?update-flashplayer\.example$,malware,Fake software update landing pages,high,true,2027-06-30
+"^[a-z]{12,20}\.(ru|cn|su)$",dga,Long alphabetic labels typical of a dictionary free DGA,medium,true,
+"^[bcdfghjklmnpqrstvwxz]{7,}\.(com|net|biz)$",dga,Consonant only labels with no vowels,medium,false,
+^[a-f0-9]{32}\.(com|net|org)$,dga,MD5 shaped hex labels,medium,true,
+^[a-z0-9]{8}-[a-z0-9]{4}\.(pw|cc|ws)$,dga,Fixed length hyphenated seed pattern,medium,true,
+^(.*\.)?c2-relay\.example$,c2,Command and control relay infrastructure,high,true,2027-12-31
+"^[a-z0-9]{6,10}\.ddns\.example$",c2,Random hosts on a dynamic DNS provider,high,true,
+"^([a-z0-9]{30,63}\.){2,}[a-z0-9-]+\.[a-z]{2,}$",dns_tunneling,Multiple very long labels suggesting data exfiltration over DNS,high,true,
+"^[a-z2-7]{40,}\.t\.[a-z0-9-]+\.example$",dns_tunneling,Base32 encoded payload under a tunnel subdomain,high,true,
+[a-z0-9-]+\.(tk|ml|ga|cf|gq)$,suspicious_tld,Formerly free TLDs with heavy abuse history,low,true,
+"^[0-9]{5,}\.(icu|cyou|rest|sbs)$",suspicious_tld,Numeric only names on cheap TLDs,low,true,
+^(.*\.)?(pool|stratum)\.[a-z0-9-]*miner[a-z0-9-]*\.example$,cryptomining,Mining pool endpoints,medium,true,
+^(.*\.)?coin-hive-proxy\.example$,cryptomining,Browser miner script proxy,medium,true,2026-06-30
+"^(track|pixel|beacon)[0-9]{0,3}\.[a-z0-9-]+\.example$",tracking,Tracking pixel and beacon hosts,low,false,
+^(.*\.)?free-gift-card-[a-z0-9]+\.example$,scam,Gift card giveaway scam pages,medium,true,2027-01-31
+^(.*\.)?(support|helpdesk)-[a-z]+-refund\.example$,scam,Tech support refund scam,medium,true,
+"^(.*\.)?(wallet|airdrop|claim)-[a-z0-9]{3,12}\.(app|finance|example)$",crypto_scam,Wallet drainer and fake airdrop sites,high,true,
+^(.*\.)?[a-z0-9-]*(invoice|payment|remittance)[a-z0-9-]*\.(top|click|cam)$,bec,Invoice themed lures used in business email compromise,high,true,
+"^(\d{1,3}-){3}\d{1,3}\.[a-z0-9-]+\.example$",suspicious_infra,IP address encoded in hostname on bulletproof hosting,medium,true,
+^(.*\.)?onion-gateway\.example$,tor_proxy,Tor to web gateway,medium,true,
+"^[a-z0-9]{16,56}\.onion\.(ws|pet|ly)$",tor_proxy,Onion addresses reached through clearnet proxy TLDs,medium,true,
